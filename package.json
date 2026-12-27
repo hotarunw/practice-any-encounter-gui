@@ -1,6 +1,6 @@
 {
   "name": "practice-any-encounter-gui",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "main": "dist-electron/electron/main.js",
   "repository": {
