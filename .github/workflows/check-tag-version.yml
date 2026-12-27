@@ -1,0 +1,23 @@
+name: Check tag version
+
+on:
+  push:
+    tags:
+      - "**"
+
+permissions:
+  contents: read
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tag against package version
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          version=$(node -e "const v = require('./package.json').version; if (typeof v !== 'string' || !v) throw new Error('Missing package version'); console.log(v)")
+          if [ "$TAG_NAME" != "v$version" ]; then
+            echo "::warning::Tag '$TAG_NAME' does not match package.json version '$version' (expected 'v$version')."
+          fi

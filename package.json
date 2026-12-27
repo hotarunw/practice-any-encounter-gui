@@ -1,6 +1,6 @@
 {
   "name": "practice-any-encounter-gui",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "main": "dist-electron/electron/main.js",
   "repository": {
@@ -13,10 +13,10 @@
     "dev:desktop": "npm run build:desktop && electron .",
     "dev:web": "vite",
     "lint-format": "run-s \"lint\" \"format\"",
+    "build": "npm run dev:desktop",
     "build:desktop": "run-s type-check build:desktop:renderer build:desktop:main",
     "build:desktop:renderer": "vite build --mode electron",
     "build:desktop:main": "tsc -p tsconfig.electron.json",
-    "build": "npm run build:web",
     "build:web": "run-s type-check build:web:renderer",
     "build:web:renderer": "vite build",
     "dist:win": "npm run build:desktop && electron-builder --win nsis",
