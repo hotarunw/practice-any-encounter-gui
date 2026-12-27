@@ -32,4 +32,6 @@ npm run test:unit
 npm run lint # Automatically fixes lint issues
 ```
 
-Each push to `main` automatically increments the patch version in `package.json` and `package-lock.json`.
+Pushing a Git tag builds the Windows installer and uploads it as a GitHub Actions artifact.
+Use a tag matching the `version` in `package.json`, prefixed with `v` (for example, `v1.2.3`).
+Each push to `main` increments the patch version for the GitHub Pages build only; the change is not committed.
