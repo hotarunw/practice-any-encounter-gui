@@ -2,9 +2,14 @@
   "name": "practice-any-encounter-gui",
   "version": "0.0.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hotarunw/practice-any-encounter-gui"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "lint-format": "run-s \"lint\" \"format\"",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "test:unit": "vitest",
@@ -21,6 +26,7 @@
     "vuetify": "^4.4.2"
   },
   "devDependencies": {
+    "@mdi/font": "^7.4.47",
     "@tsconfig/node26": "^26.0.2",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.11",

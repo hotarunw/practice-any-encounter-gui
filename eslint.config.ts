@@ -29,4 +29,10 @@ export default defineConfigWithVueTs(
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
   skipFormatting,
+  {
+    files: ['**/*.vue'],
+    rules: {
+      'vue/attributes-order': ['error', { alphabetical: true }],
+    },
+  },
 )
