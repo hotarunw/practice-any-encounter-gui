@@ -33,5 +33,5 @@ npm run lint # Automatically fixes lint issues
 ```
 
 Pushing a Git tag builds the Windows installer and uploads it as a GitHub Actions artifact.
-Use a tag matching the `version` in `package.json`, prefixed with `v` (for example, `v1.2.3`).
+If the tag matches the `version` in `package.json` prefixed with `v` (for example, `v1.2.3`), the installer is also published in a GitHub Release. A mismatch produces a warning and skips the release.
 Each push to `main` increments the patch version for the GitHub Pages build only; the change is not committed.
