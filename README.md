@@ -1,13 +1,18 @@
 # Practice Any Encounter GUI
 
-A web interface for selecting encounters in the [Practice Any Encounter](https://steamcommunity.com/sharedfiles/filedetails/?id=3433886304) mod for Rabbit & Steel.
+A Windows desktop app for selecting encounters in the [Practice Any Encounter](https://steamcommunity.com/sharedfiles/filedetails/?id=3433886304) mod for Rabbit & Steel.
+
+Try the [web demo](https://hotarunw.github.io/practice-any-encounter-gui/).
 
 ## Usage
 
 1. Click **Select SheetList.csv** and select `SheetList.csv` in the mod folder.
-2. Grant read/write permission and choose an encounter, or click **Random**.
+2. Choose an encounter, or click **Random**.
+3. In the game, re-enable the mod and click **Apply**.
 
 The app overwrites `SheetList.csv`; back it up first if needed. The default Windows mod folder is `C:\Program Files (x86)\Steam\steamapps\workshop\content\2132850\3433886304`.
+The app requires Windows permission to read and write this file.
+**The web demo uses the browser's File System Access API (`showOpenFilePicker()`). Browser security restrictions prevent this API from accessing protected folders such as Steam's `Program Files` Workshop folder, so the demo cannot update the mod's `SheetList.csv`. Use the Windows desktop app to change the mod.**
 
 **Repeat random** selects a different encounter every 10 seconds for up to 24 hours. Previously selected encounters appear in the history.
 
@@ -15,11 +20,16 @@ The app overwrites `SheetList.csv`; back it up first if needed. The default Wind
 
 ```sh
 npm install
-npm run dev
+npm run dev:desktop
+npm run dev:web
 ```
 
 ```sh
-npm run build
+npm run build:web
+npm run build:desktop
+npm run dist:win # Windows installer in release/
 npm run test:unit
 npm run lint # Automatically fixes lint issues
 ```
+
+Each push to `main` automatically increments the patch version in `package.json` and `package-lock.json`.

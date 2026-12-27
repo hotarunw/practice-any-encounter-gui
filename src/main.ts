@@ -15,8 +15,9 @@ app.config.errorHandler = reportError // Vueのエラーをグローバルに報
 window.addEventListener('error', (event) => reportError(event.error ?? event.message)) // グローバルなエラーを報告
 window.addEventListener('unhandledrejection', (event) => reportError(event.reason)) // 処理されなかったPromiseのエラーを報告
 
-const requestedLocale = new URLSearchParams(window.location.search).get('lang')
-/** ロケールの優先順位はクエリパラメータ>ブラウザ>フォールバック */
+const requestedLocale = window.sheetList
+  ? localStorage.getItem('language')
+  : new URLSearchParams(window.location.search).get('lang')
 const locale =
   requestedLocale === 'ja' || requestedLocale === 'en'
     ? requestedLocale

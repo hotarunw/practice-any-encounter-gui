@@ -9,6 +9,7 @@ import { useAppT, useEncounterNameT } from '@/locales'
 import { useEncounterHistoryStore } from '@/stores/encounterHistory'
 
 const loading = defineModel<boolean>('isLoading', { required: true })
+const isWebDemo = !window.sheetList
 const baseUrl = import.meta.env.BASE_URL
 const workshopPath = String.raw`C:\Program Files (x86)\Steam\steamapps\workshop\content\2132850\3433886304`
 const encounterHistory = useEncounterHistoryStore()
@@ -44,7 +45,8 @@ const radioProps = (name: EncounterName) => {
 const getFile = async () => {
   loading.value = true
   try {
-    encounterName.value = await pickSheetList()
+    const name = await pickSheetList()
+    if (name) encounterName.value = name
   } finally {
     loading.value = false
   }
@@ -63,7 +65,11 @@ const clearHandle = async () => {
 }
 
 const copyWorkshopPath = async () => {
-  await navigator.clipboard.writeText(workshopPath)
+  if (window.sheetList) {
+    await window.sheetList.copyText(workshopPath)
+  } else {
+    await navigator.clipboard.writeText(workshopPath)
+  }
 }
 
 // ライフサイクル
@@ -129,6 +135,13 @@ onMounted(async () => {
       </span>
     </div>
   </v-sheet>
+
+  <v-alert v-if="isWebDemo" class="my-2" type="info" variant="tonal">
+    Web demo: This page uses the browser's File System Access API (showOpenFilePicker()). Browser
+    security restrictions prevent it from accessing protected folders such as Steam's Program Files
+    Workshop folder, so it cannot update the mod's SheetList.csv. Use the Windows desktop app to
+    change the mod.
+  </v-alert>
 
   <v-form
     :aria-disabled="SheetListHandle == null"
