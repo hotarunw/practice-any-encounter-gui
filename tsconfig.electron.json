@@ -1,0 +1,12 @@
+{
+  "extends": "@tsconfig/node26/tsconfig.json",
+  "include": ["electron/**/*.ts", "src/encounters.ts", "src/theme.ts"],
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": ".",
+    "outDir": "dist-electron",
+    "types": ["node"],
+    "noEmit": false
+  }
+}

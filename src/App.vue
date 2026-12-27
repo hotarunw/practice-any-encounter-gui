@@ -9,7 +9,6 @@ const isLoading = ref(false)
 const baseUrl = import.meta.env.BASE_URL
 const { current } = useLocale()
 
-/** ロケールをURLから同期する */
 const syncLocaleFromUrl = () => {
   const requestedLocale = new URLSearchParams(window.location.search).get('lang')
   current.value =
@@ -24,12 +23,18 @@ const syncLocaleFromUrl = () => {
 const toggleLanguage = () => {
   current.value = current.value === 'ja' ? 'en' : 'ja'
   document.documentElement.lang = current.value
-  const url = new URL(window.location.href)
-  url.searchParams.set('lang', current.value)
-  window.history.pushState({}, '', url)
+  if (window.sheetList) {
+    localStorage.setItem('language', current.value)
+  } else {
+    const url = new URL(window.location.href)
+    url.searchParams.set('lang', current.value)
+    window.history.pushState({}, '', url)
+  }
 }
 
-onMounted(() => window.addEventListener('popstate', syncLocaleFromUrl))
+onMounted(() => {
+  if (!window.sheetList) window.addEventListener('popstate', syncLocaleFromUrl)
+})
 onUnmounted(() => window.removeEventListener('popstate', syncLocaleFromUrl))
 </script>
 
@@ -96,7 +101,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncLocaleFromUrl))
     </v-app-bar>
 
     <v-main>
-      <v-container class="pt-0" >
+      <v-container class="pt-0">
         <EncounterSelector v-model:isLoading="isLoading" />
       </v-container>
     </v-main>
